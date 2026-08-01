@@ -2,8 +2,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { obtenerMisFavoritos, quitarFavorito } from '../services/favoritosservice';
-import { obtenerMisResenas, eliminarResena } from '../services/resenasservice';
+import { obtenerMisFavoritos, quitarFavorito } from '../services/favoritosService';
+import { obtenerMisResenas, eliminarResena } from '../services/resenasService';
 import { obtenerMisEventos, eliminarEvento } from '../services/eventosService';
 import './Perfil.css';
 
