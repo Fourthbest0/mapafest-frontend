@@ -1,0 +1,541 @@
+.mapafest-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.mapafest-filtro-genero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mapafest-genero-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #3d3856;
+  font-family: var(--mf-font-body);
+  font-size: 13px;
+  background: #211d38;
+  color: var(--mf-texto);
+}
+
+.mapafest-genero-input::placeholder {
+  color: #736f87;
+}
+
+.mapafest-genero-input:focus {
+  outline: none;
+  border-color: var(--mf-cian);
+}
+
+.mapafest-filtro-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #3d3856;
+  cursor: pointer;
+  font-family: var(--mf-font-body);
+  font-weight: 500;
+  font-size: 13px;
+  background: #211d38;
+  color: var(--mf-texto);
+  transition: all 0.2s ease;
+}
+
+.mapafest-filtro-btn:hover:not(.activo) {
+  border-color: var(--mf-cian);
+}
+
+.mapafest-filtro-btn.activo {
+  background: var(--mf-magenta);
+  border-color: var(--mf-magenta);
+  color: var(--mf-texto);
+}
+
+.mapafest-error {
+  font-family: var(--mf-font-body);
+  color: var(--mf-magenta);
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.mapafest-cargando {
+  font-family: var(--mf-font-body);
+  color: var(--mf-texto);
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+/* ==== Tarjeta tipo boleto rasgado dentro del InfoWindow ==== */
+.mapafest-ticket {
+  width: 220px;
+  background: var(--mf-noche);
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+  padding: 12px 14px 10px;
+  border-radius: 4px;
+}
+
+/* ==== Lista de eventos cuando hay varios en el mismo venue ==== */
+.mapafest-lista {
+  width: 220px;
+  background: var(--mf-noche);
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+  padding: 12px 14px 10px;
+  border-radius: 4px;
+}
+
+.mapafest-lista-titulo {
+  font-family: var(--mf-font-heading);
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  display: block;
+}
+
+.mapafest-lista-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.15);
+  padding: 8px 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--mf-texto);
+}
+
+.mapafest-lista-item:last-child {
+  border-bottom: none;
+}
+
+.mapafest-lista-item:hover {
+  background: rgba(245, 241, 232, 0.06);
+}
+
+.mapafest-lista-item-nombre {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mapafest-lista-item-fecha {
+  font-family: var(--mf-font-mono);
+  font-size: 11px;
+  color: var(--mf-ambar);
+}
+
+.mapafest-ticket-regresar {
+  display: block;
+  background: transparent;
+  border: none;
+  color: var(--mf-cian);
+  font-family: var(--mf-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0 8px;
+  text-align: left;
+}
+
+.mapafest-ticket-regresar:hover {
+  text-decoration: underline;
+}
+
+.mapafest-ticket-img {
+  display: block;
+  width: calc(100% + 28px);
+  height: 100px;
+  object-fit: cover;
+  margin: -12px -14px 10px;
+}
+
+.mapafest-ticket-titulo {
+  font-family: var(--mf-font-heading);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  line-height: 1.05;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.mapafest-ticket-venue {
+  font-size: 12px;
+  opacity: 0.8;
+  display: block;
+}
+
+.mapafest-ticket-divider {
+  position: relative;
+  border-top: 2px dashed rgba(245, 241, 232, 0.3);
+  margin: 10px -14px;
+}
+
+.mapafest-ticket-divider::before,
+.mapafest-ticket-divider::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff; /* debe matchear el fondo del bubble de Google */
+}
+
+.mapafest-ticket-divider::before {
+  left: -6px;
+}
+
+.mapafest-ticket-divider::after {
+  right: -6px;
+}
+
+.mapafest-ticket-fecha {
+  font-family: var(--mf-font-mono);
+  font-size: 12px;
+  color: var(--mf-ambar);
+  display: block;
+}
+
+.mapafest-ticket-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-family: var(--mf-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mf-cian);
+  text-decoration: none;
+}
+
+.mapafest-ticket-link:hover {
+  text-decoration: underline;
+}
+
+/* ==== Override del bubble default de Google (blanco/genérico) ==== */
+.gm-style-iw-c {
+  padding: 0 !important;
+  border-radius: 4px !important;
+  background: var(--mf-noche) !important;
+}
+.gm-style-iw-d {
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+.gm-style-iw-t::after {
+  background: var(--mf-noche) !important;
+}
+.gm-ui-hover-effect {
+  filter: invert(1) brightness(2) !important; /* botón de cerrar visible en fondo oscuro */
+}
+
+.mapafest-ticket-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.mapafest-favorito-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  color: #FFB238;
+  padding: 0;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.mapafest-favorito-btn:hover {
+  transform: scale(1.15);
+}
+
+.mapafest-favorito-btn.activo {
+  color: #FFB238;
+}
+
+.mapafest-resenas {
+  width: 100%;
+  text-align: left;
+}
+
+.mapafest-resenas-titulo {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+  color: #F5F1E8;
+  font-size: 14px;
+}
+
+.mapafest-resenas-cargando,
+.mapafest-resenas-vacio {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #a8a3b8;
+  margin: 4px 0;
+}
+
+.mapafest-resenas-lista {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.mapafest-resena-item {
+  padding: 6px 0;
+  border-bottom: 1px dashed #3d3856;
+}
+
+.mapafest-resena-estrellas {
+  color: #FFB238;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.mapafest-resena-usuario {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #23D9D9;
+}
+
+.mapafest-resena-comentario {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #F5F1E8;
+  margin: 4px 0 0;
+}
+
+.mapafest-resena-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mapafest-resena-select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #211d38;
+  color: #F5F1E8;
+  border: 1px solid #3d3856;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.mapafest-resena-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #211d38;
+  color: #F5F1E8;
+  border: 1px solid #3d3856;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  resize: vertical;
+  min-height: 50px;
+}
+
+/* Botón propio para "Dejar reseña" (en vez de .mapafest-filtro-btn):
+   acá sí queremos que destaque como acción principal del panel, con el
+   mismo ámbar del pin activo del mapa — .mapafest-filtro-btn ahora ya
+   funciona bien sobre fondo oscuro, pero es un estilo neutro de filtro,
+   no de CTA. */
+.mapafest-resena-submit-btn {
+  margin-top: 4px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  background: #FFB238;
+  color: #14121F;
+  align-self: flex-start;
+  transition: filter 0.15s ease;
+}
+
+.mapafest-resena-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.mapafest-resena-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mapafest-musica-titulo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #a8a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mapafest-musica-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mapafest-musica-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 6px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 60%);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mapafest-musica-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.mapafest-musica-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.mapafest-musica-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #14121F;
+  background: #F5F1E8;
+  border-radius: 999px;
+  padding: 4px 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.mapafest-musica-btn:hover {
+  background: #FFB238;
+}
+
+.mapafest-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.mapafest-mapa-wrapper {
+  flex: 1;
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mapafest-panel {
+  position: relative;
+  width: 360px;
+  flex-shrink: 0;
+  height: 500px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #1b1830;
+  border: 1px solid #3d3856;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Sombra "hay más para scrollear" pegada al fondo visible del panel.
+   position: sticky dentro de un contenedor con overflow-y:auto hace que
+   este pseudo-elemento se quede clavado al fondo del área visible sin
+   JS. pointer-events: none para que nunca bloquee clics en el botón
+   real que está debajo. */
+.mapafest-panel::after {
+  content: '';
+  position: sticky;
+  display: block;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  margin-top: -24px;
+  background: linear-gradient(to bottom, rgba(27, 24, 48, 0), #1b1830);
+  pointer-events: none;
+}
+
+.mapafest-panel-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(20, 18, 31, 0.7);
+  color: #F5F1E8;
+  font-size: 13px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.mapafest-panel-cerrar:hover {
+  background: #FF3D7F;
+}
+
+.mapafest-panel-lista {
+  padding-top: 8px;
+}
+
+.mapafest-panel-detalle {
+  display: flex;
+  flex-direction: column;
+}
+
+.mapafest-panel-foto {
+  width: calc(100% + 32px);
+  margin: -16px -16px 12px -16px;
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px 8px 0 0;
+}
+
+.mapafest-panel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Cuando no hay imagen, el título+favorito quedan pegados a la esquina
+   superior del panel, justo donde vive el botón "X" (position: absolute,
+   top:10 right:10, 28px). Con imagen, la foto ya empuja todo hacia abajo
+   y no hay choque — este margen solo aplica cuando falta esa imagen. */
+.mapafest-panel-info--sin-foto {
+  margin-top: 28px;
+}

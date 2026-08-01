@@ -1,0 +1,21 @@
+/* App.css
+ * Antes tenía el boilerplate de la plantilla de Vite (.hero, #next-steps,
+ * #docs, .ticks, etc.) que no correspondía a ningún componente real de
+ * MapaFest — se limpió porque era CSS muerto.
+ *
+ * Este archivo queda como espacio para estilos globales de layout que
+ * apliquen a App.jsx directamente (ej. el wrapper que empuja el footer
+ * al fondo). Los estilos de marca/color viven en index.css como
+ * variables --mf-*, y cada componente (Navbar, Home, Footer...) tiene
+ * su propio .css específico.
+ */
+
+.mf-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.mf-layout > main {
+  flex: 1;
+}

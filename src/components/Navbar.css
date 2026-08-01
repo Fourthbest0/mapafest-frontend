@@ -1,0 +1,125 @@
+.mf-navbar {
+  background: var(--mf-noche);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mf-navbar-logo {
+  color: var(--mf-magenta);
+  margin: 0;
+  font-family: var(--mf-font-heading);
+  font-size: 1.8rem;
+  letter-spacing: 0.03em;
+}
+
+.mf-navbar-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.mf-navbar-link {
+  color: var(--mf-texto);
+  text-decoration: none;
+  font-family: var(--mf-font-body);
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.mf-navbar-link:hover {
+  color: var(--mf-cian);
+}
+
+/* --- Dropdown "Explorar" --- */
+.mf-navbar-dropdown {
+  position: relative;
+}
+
+.mf-navbar-dropdown-btn {
+  background: var(--mf-magenta);
+  color: var(--mf-texto);
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--mf-font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mf-navbar-dropdown-menu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: #1b1830;
+  border: 1px solid var(--mf-magenta);
+  border-radius: 8px;
+  min-width: 190px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.mf-navbar-dropdown-item {
+  display: block;
+  padding: 0.7rem 1.2rem;
+  color: var(--mf-texto);
+  text-decoration: none;
+  font-family: var(--mf-font-body);
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s;
+}
+
+.mf-navbar-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.mf-navbar-dropdown-item:hover {
+  background: rgba(255, 61, 127, 0.15);
+}
+
+/* --- Sesión --- */
+.mf-navbar-sesion {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.mf-navbar-usuario {
+  color: var(--mf-ambar);
+  font-family: var(--mf-font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mf-navbar-logout-btn {
+  background: transparent;
+  color: var(--mf-texto);
+  border: 1px solid var(--mf-magenta);
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--mf-font-body);
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.mf-navbar-logout-btn:hover {
+  background: rgba(255, 61, 127, 0.15);
+}
+
+@media (max-width: 720px) {
+  .mf-navbar {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .mf-navbar-links {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}

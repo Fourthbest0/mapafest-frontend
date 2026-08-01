@@ -1,0 +1,222 @@
+.mf-auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: var(--mf-noche);
+  overflow: hidden;
+}
+
+/* Mismo glow ambiental sutil que el hero del Home, en cian por
+   default — no depende de temporada acá, este acento es fijo. */
+.mf-auth-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 0%,
+    color-mix(in srgb, var(--mf-cian) 14%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.mf-auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  background: #1b1830;
+  border: 1px solid var(--mf-cian);
+  border-radius: 12px;
+  padding: 2.2rem 2rem;
+  box-sizing: border-box;
+}
+
+.mf-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.mf-auth-titulo {
+  font-family: var(--mf-font-heading);
+  font-size: 2.1rem;
+  letter-spacing: 0.02em;
+  color: var(--mf-texto);
+  text-align: center;
+  margin: 0 0 0.3rem;
+}
+
+.mf-auth-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-family: var(--mf-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a8a3b8;
+}
+
+.mf-auth-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #3d3856;
+  background: #211d38;
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+  font-size: 0.95rem;
+}
+
+.mf-auth-input:focus {
+  outline: none;
+  border-color: var(--mf-cian);
+}
+
+.mf-auth-input--conflicto {
+  border-color: var(--mf-magenta);
+}
+
+.mf-auth-input--conflicto:focus {
+  border-color: var(--mf-magenta);
+}
+
+.mf-auth-btn {
+  margin-top: 0.3rem;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--mf-magenta);
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.mf-auth-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 61, 127, 0.35);
+}
+
+.mf-auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mf-auth-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a8a3b8;
+  margin: 0.2rem 0 0;
+}
+
+.mf-auth-footer a {
+  color: var(--mf-cian);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mf-auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Alertas (error / éxito / bloqueo) ===== */
+
+.mf-auth-alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.mf-auth-alerta-icono {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.mf-auth-alerta-icono svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mf-auth-alerta-texto {
+  margin: 0;
+}
+
+.mf-auth-alerta-ayuda {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.mf-auth-alerta--error {
+  background: rgba(255, 61, 127, 0.1);
+  border: 1px solid var(--mf-magenta);
+  color: #ff8fb3;
+}
+
+.mf-auth-alerta--exito {
+  background: rgba(35, 217, 217, 0.1);
+  border: 1px solid var(--mf-cian);
+  color: var(--mf-cian);
+}
+
+.mf-auth-alerta--bloqueo {
+  background: rgba(255, 178, 56, 0.1);
+  border: 1px solid var(--mf-ambar);
+  color: var(--mf-ambar);
+}
+
+/* ===== Checklist de contraseña en vivo ===== */
+
+.mf-auth-checklist {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mf-auth-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mf-font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #6f6a85;
+  transition: color 0.15s ease;
+}
+
+.mf-auth-checklist-item--ok {
+  color: var(--mf-cian);
+}
+
+.mf-auth-checklist-icono {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.mf-auth-checklist-icono svg {
+  width: 100%;
+  height: 100%;
+}

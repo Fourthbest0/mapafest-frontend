@@ -1,0 +1,52 @@
+.mf-contact {
+  max-width: 500px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #1b1830;
+  border-radius: 12px;
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+}
+
+.mf-contact h2 {
+  font-family: var(--mf-font-heading);
+  letter-spacing: 0.02em;
+  color: var(--mf-magenta);
+  margin-bottom: 1.5rem;
+}
+
+.mf-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mf-contact-form input,
+.mf-contact-form textarea {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--mf-magenta);
+  background: var(--mf-noche);
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+  font-size: 0.95rem;
+}
+
+.mf-contact-form textarea {
+  resize: none;
+}
+
+.mf-contact-form button {
+  padding: 0.8rem;
+  background: var(--mf-magenta);
+  color: var(--mf-texto);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.mf-contact-status-enviando { color: var(--text); }
+.mf-contact-status-enviado { color: var(--mf-cian); }
+.mf-contact-status-error { color: var(--mf-magenta); }

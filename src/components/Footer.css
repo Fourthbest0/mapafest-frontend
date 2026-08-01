@@ -1,0 +1,132 @@
+/* Footer.css */
+
+.mf-footer {
+  background-color: var(--code-bg);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  padding: 3rem 1.5rem 0;
+}
+
+.mf-footer-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.mf-footer-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Marca / wordmark */
+.mf-footer-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mf-footer-logo-mapa {
+  color: var(--text);
+}
+
+.mf-footer-logo-fest {
+  color: var(--mf-rosa);
+}
+
+.mf-footer-descripcion {
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 28ch;
+}
+
+/* Títulos de columna */
+.mf-footer-titulo {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* Listas de links */
+.mf-footer-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mf-footer-lista a {
+  color: var(--text);
+  opacity: 0.65;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.mf-footer-lista a:hover {
+  opacity: 1;
+  color: var(--mf-rosa);
+}
+
+/* Redes sociales */
+.mf-footer-redes {
+  display: flex;
+  gap: 1rem;
+}
+
+.mf-footer-redes a {
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 1.3rem;
+  display: inline-flex;
+  transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.mf-footer-redes a:hover {
+  opacity: 1;
+  color: var(--mf-rosa);
+  transform: translateY(-2px);
+}
+
+/* Barra inferior de copyright */
+.mf-footer-barra {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  text-align: center;
+}
+
+.mf-footer-barra p {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mf-footer-contenido {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+  }
+
+  .mf-footer-marca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .mf-footer-contenido {
+    grid-template-columns: 1fr;
+  }
+}

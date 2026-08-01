@@ -1,0 +1,24 @@
+.mf-mapa-pagina {
+  padding: 2.5rem 2.5rem 4rem;
+  box-sizing: border-box;
+}
+
+.mf-mapa-titulo {
+  font-family: var(--mf-font-heading);
+  font-size: 2.6rem;
+  letter-spacing: 0.02em;
+  color: var(--mf-texto);
+  margin: 0 0 1.8rem;
+}
+
+/* Rompe el padding del padre para que mapa+panel lleguen casi al
+   borde de la pantalla (full-bleed), y le regresa el mismo padding
+   pero al propio contenedor (no a los hijos) — así queda simétrico
+   sin importar si el panel está montado o no. */
+.mapafest-layout {
+  margin-left: -2.5rem;
+  margin-right: -2.5rem;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  box-sizing: border-box;
+}

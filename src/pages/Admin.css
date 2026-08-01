@@ -1,0 +1,45 @@
+.admin-hub {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.admin-hub__titulo {
+  margin-bottom: 1.5rem;
+}
+
+.admin-hub__vacio {
+  color: var(--mf-text-muted, #999);
+}
+
+.admin-hub__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.admin-hub__card {
+  display: block;
+  background: var(--mf-surface, #1a1a1a);
+  border: 1px solid var(--mf-border, #333);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.admin-hub__card:hover {
+  border-color: var(--mf-accent, #7c3aed);
+}
+
+.admin-hub__card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.admin-hub__card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--mf-text-muted, #999);
+}

@@ -1,0 +1,145 @@
+.mf-home {
+  min-height: 100vh;
+  background: var(--mf-noche);
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+}
+
+.mf-home-hero {
+  position: relative;
+  text-align: center;
+  padding: 5rem 2rem;
+  overflow: hidden;
+}
+
+/* Glow ambiental detrás del hero, con el acento de temporada. Muy
+   sutil (18%) para que nunca compita con el título ni baje contraste;
+   es atmósfera, no un fondo de color. */
+.mf-home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    color-mix(in srgb, var(--temporada-accent, var(--mf-ambar)) 18%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mf-home-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge tipo "sello de boletera": misma familia visual que el ticket
+   del InfoWindow del mapa (borde punteado, mono, mayúsculas). El color
+   sale de --temporada-accent (definida inline en Home.jsx), así que
+   cambia solo, sin tocar los tokens --mf-* globales. La ligera
+   rotación lo hace leer como estampa/sello y no como aviso. */
+.mf-home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  margin-bottom: 2rem;
+  border: 1.5px dashed var(--temporada-accent, var(--mf-ambar));
+  border-radius: 999px;
+  color: var(--temporada-accent, var(--mf-ambar));
+  font-family: var(--mf-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  animation: mf-badge-respirar 3.6s ease-in-out infinite;
+}
+
+.mf-home-badge-icono {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.mf-home-badge-icono svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes mf-badge-respirar {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--temporada-accent, var(--mf-ambar)) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--temporada-accent, var(--mf-ambar)) 12%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-home-badge {
+    animation: none;
+  }
+}
+
+.mf-home-titulo {
+  font-family: var(--mf-font-heading);
+  font-size: 3.4rem;
+  letter-spacing: 0.02em;
+  color: var(--mf-texto);
+  margin-bottom: 1rem;
+}
+
+.mf-home-subtitulo {
+  font-size: 1.15rem;
+  color: var(--text);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.mf-home-cta {
+  display: inline-block;
+  background: var(--mf-magenta);
+  color: var(--mf-texto);
+  padding: 1rem 2.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.mf-home-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 61, 127, 0.35);
+}
+
+.mf-home-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem 2rem 4rem;
+  flex-wrap: wrap;
+}
+
+.mf-home-card {
+  background: #1b1830;
+  border: 1px solid var(--mf-cian);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 220px;
+  text-align: center;
+}
+
+.mf-home-card h3 {
+  font-family: var(--mf-font-heading);
+  letter-spacing: 0.02em;
+  color: var(--mf-cian);
+  margin: 0 0 0.5rem;
+}
+
+.mf-home-card p {
+  color: var(--text);
+  font-size: 0.95rem;
+}

@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root {
+  --text: #a8a3b8;
+  --text-h: #F5F1E8;
+  --bg: #14121F;
+  --border: #2b273f;
+  --code-bg: #1f1b2e;
+  --accent: #FF3D7F;
+  --accent-bg: rgba(255, 61, 127, 0.12);
+  --accent-border: rgba(255, 61, 127, 0.5);
+  --social-bg: rgba(43, 39, 63, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* ==== MapaFest: paleta de marca ==== */
+:root {
+  --mf-noche: #14121F;
+  --mf-magenta: #FF3D7F;
+  --mf-cian: #23D9D9;
+  --mf-ambar: #FFB238;
+  --mf-texto: #F5F1E8;
+
+  --mf-font-heading: 'Bebas Neue', sans-serif;
+  --mf-font-body: 'Inter', sans-serif;
+  --mf-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ==== MapaFest: botones globales ==== */
+.mf-btn {
+  font-family: var(--mf-font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.mf-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mf-btn-primario {
+  background: var(--mf-magenta);
+  color: var(--mf-texto);
+}
+
+.mf-btn-primario:hover:not(:disabled) {
+  background: #e6316f; /* magenta un poco más oscuro */
+}
+
+.mf-btn-secundario {
+  background: transparent;
+  color: var(--mf-texto);
+  border-color: var(--border);
+}
+
+.mf-btn-secundario:hover:not(:disabled) {
+  background: var(--code-bg);
+  border-color: var(--mf-cian);
+}

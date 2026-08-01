@@ -1,0 +1,125 @@
+/* RegistrarEvento.css */
+
+.registrar-evento-contenedor {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  color: var(--mf-texto);
+}
+
+.registrar-evento-contenedor h1 {
+  font-family: var(--mf-font-heading);
+  font-size: 2.25rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.registrar-evento-subtitulo {
+  color: var(--text);
+  margin-bottom: 2rem;
+}
+
+.registrar-evento-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.registrar-evento-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mf-texto);
+}
+
+.registrar-evento-form input,
+.registrar-evento-form textarea,
+.registrar-evento-form select {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+  color: var(--mf-texto);
+  font-family: var(--mf-font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: border-color 0.15s ease;
+}
+
+.registrar-evento-form input:focus,
+.registrar-evento-form textarea:focus,
+.registrar-evento-form select:focus {
+  outline: none;
+  border-color: var(--mf-cian);
+}
+
+.registrar-evento-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.registrar-evento-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 560px) {
+  .registrar-evento-fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+.registrar-evento-mapa-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.registrar-evento-mapa-label {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 400;
+  margin: 0;
+}
+
+.registrar-evento-error {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--mf-magenta);
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.registrar-evento-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.registrar-evento-exito {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--code-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.registrar-evento-exito h2 {
+  font-family: var(--mf-font-heading);
+  font-size: 1.75rem;
+  color: var(--mf-cian);
+  margin-bottom: 0.75rem;
+}
+
+.registrar-evento-exito p {
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
