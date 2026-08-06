@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import CarruselTemporada from '../components/CarruselTemporada'
 import './Home.css'
 
 // Función que decide la temporada según el mes actual.
@@ -105,6 +106,8 @@ function Home() {
           Explorar mapa de eventos
         </Link>
       </div>
+
+      <CarruselTemporada />
 
       <div className="mf-home-cards">
         {[
