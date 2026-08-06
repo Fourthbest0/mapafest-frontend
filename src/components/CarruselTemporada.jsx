@@ -46,7 +46,11 @@ function formatearFecha(fecha) {
   return new Date(fecha).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
 }
 
-function CarruselTemporada() {
+// nombreTemporada llega como prop desde Home.jsx (misma fuente que el
+// badge del hero), así el título de esta sección y el badge de arriba
+// siempre dicen lo mismo — una sola fuente de verdad, no dos cálculos
+// de temporada por separado que podrían desincronizarse.
+function CarruselTemporada({ nombreTemporada = 'Destacados de Temporada' }) {
   const [eventos, setEventos] = useState([]);
   const [cargando, setCargando] = useState(true);
 
@@ -61,7 +65,7 @@ function CarruselTemporada() {
 
   return (
     <section className="mf-carrusel">
-      <h2 className="mf-carrusel-titulo">Destacados de temporada</h2>
+      <h2 className="mf-carrusel-titulo">Destacados de {nombreTemporada}</h2>
       <div className="mf-carrusel-track">
         {eventos.map((evento) => {
           const key = evento.key || evento.id || evento.ticketmaster_id;
