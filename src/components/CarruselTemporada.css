@@ -1,0 +1,78 @@
+.mf-carrusel { margin: 3rem 0; }
+
+.mf-carrusel-titulo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.03em;
+  color: var(--mf-offwhite);
+  margin-bottom: 1rem;
+  padding: 0 1rem;
+}
+
+.mf-carrusel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 1rem 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mf-carrusel-track::-webkit-scrollbar { height: 6px; }
+.mf-carrusel-track::-webkit-scrollbar-thumb {
+  background: var(--mf-magenta);
+  border-radius: 3px;
+}
+
+.mf-carrusel-card {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+  background: #1b1830;
+  border: 1px dashed #3d3856;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mf-carrusel-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mf-ambar);
+}
+
+.mf-carrusel-card-foto {
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  background-color: #211d38;
+}
+
+.mf-carrusel-card-info {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mf-carrusel-card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mf-carrusel-card-nombre {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--mf-offwhite);
+  line-height: 1.2;
+}
+
+.mf-carrusel-card-lugar { font-size: 0.8rem; color: #a8a3b8; }
+
+.mf-carrusel-card-fecha {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--mf-ambar);
+}
