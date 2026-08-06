@@ -107,7 +107,7 @@ function Home() {
         </Link>
       </div>
 
-      <CarruselTemporada />
+      <CarruselTemporada nombreTemporada={temporada.nombre} />
 
       <div className="mf-home-cards">
         {[
