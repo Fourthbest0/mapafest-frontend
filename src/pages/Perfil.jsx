@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { obtenerMisFavoritos, quitarFavorito } from '../services/favoritosService';
 import { obtenerMisResenas, eliminarResena } from '../services/resenasService';
 import { obtenerMisEventos, eliminarEvento } from '../services/eventosService';
+import { generarCodigoReloj } from '../services/relojService';
 import './Perfil.css';
 
 function formatearFecha(fechaISO) {
@@ -33,6 +34,9 @@ function Perfil() {
   const [confirmacion, setConfirmacion] = useState(null); // { mensaje, accion }
   const [avisoError, setAvisoError] = useState('');
   const [procesando, setProcesando] = useState(false);
+  const [codigoReloj, setCodigoReloj] = useState('');
+  const [errorReloj, setErrorReloj] = useState('');
+  const [generandoCodigo, setGenerandoCodigo] = useState(false);
 
   const cargarDatos = useCallback(async () => {
     setCargando(true);
@@ -98,6 +102,20 @@ function Perfil() {
     navigate(`/editar-evento/${evento.id}`, { state: { evento } });
   };
 
+  const handleVincularReloj = async () => {
+    setGenerandoCodigo(true);
+    setErrorReloj('');
+    try {
+      const { codigo } = await generarCodigoReloj(token);
+      setCodigoReloj(codigo);
+    } catch (err) {
+      setCodigoReloj('');
+      setErrorReloj(err.message || 'No se pudo generar el código.');
+    } finally {
+      setGenerandoCodigo(false);
+    }
+  };
+
   const handleEliminarEvento = (id, nombre) => {
     pedirConfirmacion(`¿Eliminar "${nombre}"? Esta acción no se puede deshacer.`, async () => {
       await eliminarEvento(id, token);
@@ -109,6 +127,21 @@ function Perfil() {
     <div className="mf-perfil-contenedor">
       <h1>Mi Perfil</h1>
       <p className="mf-perfil-subtitulo">Tus eventos favoritos y reseñas en un solo lugar.</p>
+
+      <div style={{ marginBottom: '2rem' }}>
+        <button className="mf-btn mf-btn-secundario" onClick={handleVincularReloj} disabled={generandoCodigo}>
+          {generandoCodigo ? 'Generando...' : 'Vincular reloj'}
+        </button>
+        {codigoReloj && (
+          <p>
+            Escribe este código en tu reloj:{' '}
+            <strong style={{ fontSize: '1.5rem', letterSpacing: '0.2em' }}>{codigoReloj}</strong>
+            <br />
+            Vence en 5 minutos y solo sirve una vez.
+          </p>
+        )}
+        {errorReloj && <p className="mf-perfil-error">{errorReloj}</p>}
+      </div>
 
       {avisoError && (
         <p
