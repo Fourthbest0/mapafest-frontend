@@ -259,6 +259,7 @@ function MapaEventos() {
       .finally(() => setCargandoResenas(false));
   }, [eventoActivo?.id, esLocal]);
 
+  if (!navigator.onLine) return <p>Sin conexión. El mapa necesita internet.</p>;
   if (!isLoaded) return <p>Cargando mapa...</p>;
 
   // Al clickear un venue: abrimos el panel Y acercamos el mapa a ese
