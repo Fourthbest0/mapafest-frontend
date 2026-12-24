@@ -10,6 +10,19 @@ const AuthContext = createContext(null);
 // real se preferiría una cookie httpOnly que el backend controla.
 const STORAGE_KEY = "mapafest_auth";
 
+// Revisa el "exp" del JWT sin verificar la firma (el backend es quien
+// valida de verdad). Devuelve true solo si el token ya venció; si no se
+// puede leer el payload se asume válido y el backend decidirá.
+function tokenExpirado(token) {
+  try {
+    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4)));
+    return payload.exp ? payload.exp * 1000 <= Date.now() : false;
+  } catch {
+    return false;
+  }
+}
+
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
   const [token, setToken] = useState(null);
@@ -21,8 +34,15 @@ export function AuthProvider({ children }) {
     if (guardado) {
       try {
         const { usuario, token } = JSON.parse(guardado);
-        setUsuario(usuario);
-        setToken(token);
+        // Si el JWT ya venció no restauramos la sesión: antes se quedaba
+        // "logueado" hasta que alguna llamada recibiera 401 (ej. al
+        // entrar al perfil). Mejor borrarla desde el inicio.
+        if (tokenExpirado(token)) {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          setUsuario(usuario);
+          setToken(token);
+        }
       } catch {
         localStorage.removeItem(STORAGE_KEY);
       }
