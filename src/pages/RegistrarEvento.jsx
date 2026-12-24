@@ -142,8 +142,12 @@ function RegistrarEvento() {
     const datosEvento = {
       nombre: form.nombre,
       descripcion: form.descripcion || null,
-      fecha_inicio: form.fecha_inicio,
-      fecha_fin: form.fecha_fin || null,
+      // datetime-local no lleva zona: new Date() lo interpreta como hora
+      // local del usuario y toISOString() lo manda en UTC, que es lo que
+      // el backend espera. Antes se mandaba "YYYY-MM-DDTHH:mm" crudo y el
+      // servidor lo tomaba como UTC → todo se guardaba 6 h antes.
+      fecha_inicio: new Date(form.fecha_inicio).toISOString(),
+      fecha_fin: form.fecha_fin ? new Date(form.fecha_fin).toISOString() : null,
       latitud: parseFloat(form.latitud),
       longitud: parseFloat(form.longitud),
       categoria: form.categoria,
