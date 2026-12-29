@@ -179,6 +179,8 @@ function MapaEventos() {
   // mensaje si el navegador negó el permiso o falló la lectura.
   const [miUbicacion, setMiUbicacion] = useState(null);
   const [errorUbicacion, setErrorUbicacion] = useState(null);
+  // Los eventos pasados se ocultan por defecto; este toggle los muestra.
+  const [mostrarPasados, setMostrarPasados] = useState(false);
 
   useEffect(() => {
     obtenerGenerosDisponibles()
@@ -218,11 +220,23 @@ function MapaEventos() {
     cargarEventos();
   }, [filtroCategoria, filtroGenero]);
 
+  // Eventos visibles en el mapa: por defecto se quitan los que ya
+  // pasaron (fecha_fin, o fecha_inicio si no hay fin; sin fecha se
+  // quedan porque no se puede saber). "Mostrar pasados" los devuelve.
+  const eventosVisibles = useMemo(() => {
+    if (mostrarPasados) return eventos;
+    const ahora = new Date();
+    return eventos.filter((e) => {
+      const fin = e.fecha_fin || e.fecha_inicio;
+      return !fin || new Date(fin) > ahora;
+    });
+  }, [eventos, mostrarPasados]);
+
   // Agrupamos eventos por ubicación exacta (venue). Cada grupo se pinta
   // como un solo marcador, sin importar cuántos eventos tenga adentro.
   const grupos = useMemo(() => {
     const mapa = new Map();
-    for (const evento of eventos) {
+    for (const evento of eventosVisibles) {
       const clave = claveUbicacion(evento);
       if (!mapa.has(clave)) {
         mapa.set(clave, {
@@ -235,7 +249,7 @@ function MapaEventos() {
       mapa.get(clave).eventos.push(evento);
     }
     return Array.from(mapa.values());
-  }, [eventos]);
+  }, [eventosVisibles]);
 
   const grupoActivo = grupos.find((g) => g.clave === marcadorActivo) || null;
   const eventoActivo = grupoActivo
@@ -409,13 +423,19 @@ function MapaEventos() {
         <button onClick={irACercaDeMi} className="mapafest-filtro-btn">
           Cerca de mí
         </button>
+        <button
+          onClick={() => setMostrarPasados((v) => !v)}
+          className={`mapafest-filtro-btn ${mostrarPasados ? 'activo' : ''}`}
+        >
+          Mostrar pasados
+        </button>
       </div>
 
       <div className="mapafest-filtro-genero">
         <input
           type="text"
           list="mapafest-generos-datalist"
-          placeholder="Buscar por género (ej. Punk, Alternative Rock...)"
+          placeholder="Género (solo Ticketmaster)"
           value={generoInput}
           onChange={(e) => setGeneroInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && aplicarFiltroGenero()}
