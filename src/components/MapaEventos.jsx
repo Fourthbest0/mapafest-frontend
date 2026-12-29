@@ -175,6 +175,10 @@ function MapaEventos() {
   // eventoSeleccionado = key del evento específico cuya ficha se muestra
   // (null = mostrar la lista, si el grupo tiene más de un evento)
   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
+  // Ubicación del usuario para "Cerca de mí": {lat, lng} o null, y el
+  // mensaje si el navegador negó el permiso o falló la lectura.
+  const [miUbicacion, setMiUbicacion] = useState(null);
+  const [errorUbicacion, setErrorUbicacion] = useState(null);
 
   useEffect(() => {
     obtenerGenerosDisponibles()
@@ -330,6 +334,38 @@ function MapaEventos() {
     }
   }
 
+  // "Cerca de mí": pide la ubicación al navegador, centra el mapa ahí
+  // y pinta un marcador propio. Si niegan el permiso o falla, se muestra
+  // el motivo en pantalla en vez de fallar en silencio.
+  function irACercaDeMi() {
+    if (!navigator.geolocation) {
+      setErrorUbicacion('Tu navegador no soporta geolocalización.');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (posicion) => {
+        const coords = {
+          lat: posicion.coords.latitude,
+          lng: posicion.coords.longitude,
+        };
+        setMiUbicacion(coords);
+        setErrorUbicacion(null);
+        mapaRef.current?.panTo(coords);
+        mapaRef.current?.setZoom(14);
+      },
+      (err) => {
+        if (err.code === err.PERMISSION_DENIED) {
+          setErrorUbicacion('Permiso de ubicación denegado. Actívalo en el navegador para ver eventos cerca de ti.');
+        } else if (err.code === err.POSITION_UNAVAILABLE) {
+          setErrorUbicacion('No se pudo obtener tu ubicación. Revisa que el GPS esté encendido.');
+        } else {
+          setErrorUbicacion('No se pudo obtener tu ubicación. Intenta de nuevo.');
+        }
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+    );
+  }
+
   function aplicarFiltroGenero() {
     setFiltroGenero(generoInput.trim());
   }
@@ -370,6 +406,9 @@ function MapaEventos() {
             {opcion.etiqueta}
           </button>
         ))}
+        <button onClick={irACercaDeMi} className="mapafest-filtro-btn">
+          Cerca de mí
+        </button>
       </div>
 
       <div className="mapafest-filtro-genero">
@@ -398,6 +437,7 @@ function MapaEventos() {
       </div>
 
       {error && <p className="mapafest-error">{error}</p>}
+      {errorUbicacion && <p className="mapafest-error">{errorUbicacion}</p>}
       {cargando && <p className="mapafest-cargando">Cargando eventos...</p>}
 
       {/* Layout tipo Google Maps: mapa a la izquierda, panel fijo a la
@@ -472,6 +512,22 @@ function MapaEventos() {
                 />
               );
             })}
+
+            {/* Pin azul "tú estás aquí" cuando el usuario pidió "Cerca de mí" */}
+            {miUbicacion && (
+              <Marker
+                position={miUbicacion}
+                title="Tú estás aquí"
+                icon={{
+                  path: window.google.maps.SymbolPath.CIRCLE,
+                  scale: 8,
+                  fillColor: '#4285F4',
+                  fillOpacity: 1,
+                  strokeColor: '#ffffff',
+                  strokeWeight: 2,
+                }}
+              />
+            )}
           </GoogleMap>
         </div>
 
