@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import CampoPassword from "../components/CampoPassword";
 import "./Auth.css";
 
 const ICONO_ALERTA = (
@@ -93,9 +94,8 @@ export default function Login() {
 
           <label className="mf-auth-campo">
             Contraseña
-            <input
+            <CampoPassword
               className="mf-auth-input"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required

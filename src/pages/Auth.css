@@ -87,6 +87,49 @@
   border-color: var(--mf-magenta);
 }
 
+/* ===== Campo de contraseña con ojo ===== */
+
+.mf-auth-password {
+  position: relative;
+  display: block;
+}
+
+.mf-auth-password .mf-auth-input {
+  padding-right: 2.4rem;
+}
+
+.mf-auth-ojo {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #a8a3b8;
+  cursor: pointer;
+}
+
+.mf-auth-ojo:hover {
+  color: var(--mf-cian);
+}
+
+.mf-auth-ojo:focus-visible {
+  outline: 2px solid var(--mf-cian);
+  outline-offset: 1px;
+}
+
+.mf-auth-ojo svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .mf-auth-btn {
   margin-top: 0.3rem;
   padding: 0.8rem 1.2rem;
