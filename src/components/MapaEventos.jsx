@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { GoogleMap, Marker, useLoadScript } from '@react-google-maps/api';
 import { obtenerTodosLosEventos, obtenerGenerosDisponibles } from '../services/eventosService';
@@ -200,25 +200,50 @@ function MapaEventos() {
       .catch((err) => console.error('Error al cargar favoritos:', err));
   }, [estaAutenticado, token]);
 
-  useEffect(() => {
-    async function cargarEventos() {
+  // silencioso = true no muestra "Cargando..." ni limpia el error:
+  // lo usan el polling y la recarga al volver a la pestaña, que no
+  // deben hacer parpadear la pantalla cada minuto.
+  const cargarEventos = useCallback(async (silencioso = false) => {
+    if (!silencioso) {
       setCargando(true);
       setError(null);
-      try {
-        const categoria = filtroCategoria === 'todos' ? undefined : filtroCategoria;
-        const genero = filtroGenero.trim() === '' ? undefined : filtroGenero.trim();
-        const datos = await obtenerTodosLosEventos(categoria, genero);
-        setEventos(datos);
-      } catch (err) {
-        console.error('Error al cargar eventos:', err);
-        setError('No se pudieron cargar los eventos. Intenta de nuevo más tarde.');
-      } finally {
-        setCargando(false);
-      }
     }
-
-    cargarEventos();
+    try {
+      const categoria = filtroCategoria === 'todos' ? undefined : filtroCategoria;
+      const genero = filtroGenero.trim() === '' ? undefined : filtroGenero.trim();
+      const datos = await obtenerTodosLosEventos(categoria, genero);
+      setEventos(datos);
+    } catch (err) {
+      console.error('Error al cargar eventos:', err);
+      if (!silencioso) {
+        setError('No se pudieron cargar los eventos. Intenta de nuevo más tarde.');
+      }
+    } finally {
+      if (!silencioso) setCargando(false);
+    }
   }, [filtroCategoria, filtroGenero]);
+
+  useEffect(() => {
+    cargarEventos();
+  }, [cargarEventos]);
+
+  // Polling cada 60 s, solo con la pestaña visible. El rate limit global
+  // (300 req / 15 min) lo tolera de sobra.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (document.visibilityState === 'visible') cargarEventos(true);
+    }, 60000);
+    return () => clearInterval(id);
+  }, [cargarEventos]);
+
+  // Al volver a la pestaña (el usuario regresa a la app), refresca.
+  useEffect(() => {
+    function alVolver() {
+      if (document.visibilityState === 'visible') cargarEventos(true);
+    }
+    document.addEventListener('visibilitychange', alVolver);
+    return () => document.removeEventListener('visibilitychange', alVolver);
+  }, [cargarEventos]);
 
   // Eventos visibles en el mapa: por defecto se quitan los que ya
   // pasaron (fecha_fin, o fecha_inicio si no hay fin; sin fecha se
@@ -428,6 +453,9 @@ function MapaEventos() {
           className={`mapafest-filtro-btn ${mostrarPasados ? 'activo' : ''}`}
         >
           Mostrar pasados
+        </button>
+        <button onClick={() => cargarEventos()} className="mapafest-filtro-btn">
+          Actualizar
         </button>
       </div>
 
