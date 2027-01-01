@@ -9,6 +9,7 @@ import './RegistrarEvento.css';
 
 const CENTRO_MEXICO = { lat: 23.6345, lng: -102.5528 };
 const MAP_CONTAINER_STYLE = { width: '100%', height: '350px', borderRadius: '8px' };
+const LIBRERIAS_MAPA = ['places'];
 
 const FORM_INICIAL = {
   nombre: '',
@@ -60,7 +61,7 @@ function RegistrarEvento() {
 
   const { isLoaded } = useLoadScript({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
-    libraries: ['places'],
+    libraries: LIBRERIAS_MAPA,
   });
 
   const [form, setForm] = useState(() =>
@@ -91,10 +92,11 @@ function RegistrarEvento() {
         elemento = new places.PlaceAutocompleteElement();
         elemento.includedRegionCodes = ['mx']; // solo resultados en México
         elemento.placeholder = 'Buscar lugar (ej. Auditorio, C3…)';
-        elemento.addEventListener('gmp-select', async (e) => {
+        elemento.addEventListener('gmp-select', async ({ placePrediction }) => {
           try {
-            await e.place.fetchFields({ fields: ['location'] });
-            const loc = e.place.location;
+            const place = placePrediction.toPlace();
+            await place.fetchFields({ fields: ['location'] });
+            const loc = place.location;
             if (!loc) return;
             setForm((prev) => ({
               ...prev,
