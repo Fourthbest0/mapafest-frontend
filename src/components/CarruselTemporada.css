@@ -42,10 +42,16 @@
 }
 
 .mf-carrusel-card-foto {
-  height: 120px;
-  background-size: cover;
-  background-position: center;
+  aspect-ratio: 16 / 9;
   background-color: #211d38;
+  overflow: hidden;
+}
+
+.mf-carrusel-card-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .mf-carrusel-card-info {

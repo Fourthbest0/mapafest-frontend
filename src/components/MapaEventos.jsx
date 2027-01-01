@@ -619,10 +619,13 @@ function MapaEventos() {
             {eventoActivo && (
               <div className="mapafest-panel-detalle">
                 {eventoActivo.imagen_url && (
-                  <div
-                    className="mapafest-panel-foto"
-                    style={{ backgroundImage: `url(${eventoActivo.imagen_url})` }}
-                  />
+                  <div className="mapafest-panel-foto">
+                    <img
+                      src={eventoActivo.imagen_url}
+                      alt=""
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                  </div>
                 )}
 
                 <div

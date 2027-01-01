@@ -74,10 +74,15 @@ function CarruselTemporada({ nombreTemporada = 'Destacados de Temporada' }) {
 
           const contenido = (
             <>
-              <div
-                className="mf-carrusel-card-foto"
-                style={{ backgroundImage: evento.imagen_url ? `url(${evento.imagen_url})` : 'none' }}
-              />
+              <div className="mf-carrusel-card-foto">
+                {evento.imagen_url && (
+                  <img
+                    src={evento.imagen_url}
+                    alt=""
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  />
+                )}
+              </div>
               <div className="mf-carrusel-card-info">
                 <span
                   className="mf-carrusel-card-tag"
