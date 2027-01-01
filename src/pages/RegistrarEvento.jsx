@@ -1,5 +1,5 @@
 // RegistrarEvento.jsx
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useNavigate, useParams, useLocation, Link } from 'react-router-dom';
 import { GoogleMap, Marker, useLoadScript } from '@react-google-maps/api';
 import { apiFetch } from '../services/api';
@@ -60,6 +60,7 @@ function RegistrarEvento() {
 
   const { isLoaded } = useLoadScript({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+    libraries: ['places'],
   });
 
   const [form, setForm] = useState(() =>
@@ -68,6 +69,55 @@ function RegistrarEvento() {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
   const [exito, setExito] = useState(false);
+
+  // Buscador de lugares con Places (API nueva): el elemento web
+  // <gmp-place-autocomplete> se monta en este div cuando Maps cargó.
+  const buscadorRef = useRef(null);
+  const mapaRef = useRef(null);
+
+  // Al elegir un lugar en el autocompletado se llenan latitud/longitud
+  // y el marcador se mueve solo (deriva de form.latitud/longitud) y el
+  // mapa se acerca. Si Places no está habilitada en Google Cloud, el
+  // importLibrary truena y queda el respaldo: clic en el mapa o
+  // captura manual de coordenadas.
+  useEffect(() => {
+    if (!isLoaded || !buscadorRef.current) return;
+    let cancelado = false;
+    let elemento = null;
+
+    google.maps.importLibrary('places')
+      .then((places) => {
+        if (cancelado || !buscadorRef.current) return;
+        elemento = new places.PlaceAutocompleteElement();
+        elemento.includedRegionCodes = ['mx']; // solo resultados en México
+        elemento.placeholder = 'Buscar lugar (ej. Auditorio, C3…)';
+        elemento.addEventListener('gmp-select', async (e) => {
+          try {
+            await e.place.fetchFields({ fields: ['location'] });
+            const loc = e.place.location;
+            if (!loc) return;
+            setForm((prev) => ({
+              ...prev,
+              latitud: loc.lat().toFixed(6),
+              longitud: loc.lng().toFixed(6),
+            }));
+            mapaRef.current?.panTo({ lat: loc.lat(), lng: loc.lng() });
+            mapaRef.current?.setZoom(15);
+          } catch (err) {
+            console.error('No se pudo leer la ubicación del lugar:', err);
+          }
+        });
+        buscadorRef.current.appendChild(elemento);
+      })
+      .catch((err) => {
+        console.error('Places no disponible, se usa el mapa manual:', err);
+      });
+
+    return () => {
+      cancelado = true;
+      elemento?.remove();
+    };
+  }, [isLoaded]);
 
   // Si entraron directo a /editar-evento/:id (refresh, link pegado, etc.)
   // sin pasar por Perfil, no tenemos los datos del evento en state.
@@ -282,14 +332,16 @@ function RegistrarEvento() {
 
         <div className="registrar-evento-mapa-wrapper">
           <p className="registrar-evento-mapa-label">
-            Da clic en el mapa para marcar la ubicación (o captúrala a mano abajo)
+            Busca el lugar o da clic en el mapa (también puedes capturar las coordenadas a mano)
           </p>
+          <div ref={buscadorRef} className="registrar-evento-buscar" />
           {isLoaded ? (
             <GoogleMap
               mapContainerStyle={MAP_CONTAINER_STYLE}
               center={marcadorPosicion || CENTRO_MEXICO}
               zoom={marcadorPosicion ? 14 : 5}
               onClick={handleMapClick}
+              onLoad={(map) => { mapaRef.current = map; }}
             >
               {marcadorPosicion && <Marker position={marcadorPosicion} />}
             </GoogleMap>

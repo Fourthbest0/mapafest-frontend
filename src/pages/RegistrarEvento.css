@@ -85,6 +85,18 @@
   margin: 0;
 }
 
+/* El web component <gmp-place-autocomplete> trae su propio input;
+   solo lo estiramos y le hereda la paleta del tema. */
+.registrar-evento-buscar {
+  width: 100%;
+}
+
+.registrar-evento-buscar gmp-place-autocomplete {
+  display: block;
+  width: 100%;
+  font-family: var(--mf-font-body);
+}
+
 .registrar-evento-error {
   background: var(--accent-bg);
   border: 1px solid var(--accent-border);
