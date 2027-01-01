@@ -22,6 +22,12 @@ export default function Admin() {
       titulo: "Usuarios",
       descripcion: "Gestionar roles y permisos de usuarios.",
     },
+    {
+      to: "/admin/reportes",
+      permiso: "aprobar_eventos",
+      titulo: "Reportes",
+      descripcion: "Reportes de eventos enviados desde la app móvil.",
+    },
   ];
 
   const seccionesVisibles = secciones.filter((s) => tienePermiso(s.permiso));

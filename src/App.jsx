@@ -15,6 +15,7 @@ import Perfil from './pages/Perfil'   // 👈 nuevo
 import Admin from './pages/Admin'
 import AdminUsuarios from './pages/AdminUsuarios'
 import PanelEventosAdmin from './pages/PanelEventosAdmin'
+import AdminReportes from './pages/AdminReportes'
 
 
 function App() {
@@ -49,6 +50,14 @@ function App() {
           element={
             <RutaProtegida permisoRequerido="gestionar_usuarios">
               <AdminUsuarios />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/admin/reportes"
+          element={
+            <RutaProtegida permisoRequerido="aprobar_eventos">
+              <AdminReportes />
             </RutaProtegida>
           }
         />
