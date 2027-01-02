@@ -5,6 +5,7 @@ import {
   aprobarEvento,
   rechazarEvento,
 } from "../services/eventosService.js";
+import { direccionDeCoordenadas } from "../services/geocoder.js";
 import "./PanelEventosAdmin.css";
 
 const TABS = [
@@ -43,6 +44,8 @@ export default function PanelEventosAdmin() {
   const [eventoARechazar, setEventoARechazar] = useState(null);
   const [motivoRechazo, setMotivoRechazo] = useState("");
   const [eventoDetalle, setEventoDetalle] = useState(null);
+  // undefined = resolviendo, null = no se pudo, string = dirección.
+  const [direccionDetalle, setDireccionDetalle] = useState(undefined);
   const [eventoAAprobar, setEventoAAprobar] = useState(null);
   const [avisoError, setAvisoError] = useState(null);
 
@@ -63,6 +66,20 @@ export default function PanelEventosAdmin() {
   useEffect(() => {
     cargarEventos(tabActiva);
   }, [tabActiva, cargarEventos]);
+
+  // Al abrir el detalle se resuelve la dirección una sola vez (el
+  // servicio la cachea en memoria por coordenada).
+  useEffect(() => {
+    if (!eventoDetalle?.latitud || !eventoDetalle?.longitud) {
+      setDireccionDetalle(null);
+      return;
+    }
+    let vivo = true;
+    setDireccionDetalle(undefined);
+    direccionDeCoordenadas(eventoDetalle.latitud, eventoDetalle.longitud)
+      .then((dir) => { if (vivo) setDireccionDetalle(dir); });
+    return () => { vivo = false; };
+  }, [eventoDetalle]);
 
   function abrirModalAprobar(evento) {
     setEventoAAprobar(evento);
@@ -266,13 +283,16 @@ export default function PanelEventosAdmin() {
 
               <dt>Ubicación</dt>
               <dd>
+                {direccionDetalle === undefined
+                  ? "Buscando…"
+                  : (direccionDetalle ?? "Ubicación no disponible")}{" "}
                 <a
                   href={`https://www.google.com/maps?q=${eventoDetalle.latitud},${eventoDetalle.longitud}`}
                   target="_blank"
                   rel="noreferrer"
                   className="panel-eventos-admin__link"
                 >
-                  Ver en Google Maps ({eventoDetalle.latitud}, {eventoDetalle.longitud})
+                  Ver en Google Maps
                 </a>
               </dd>
 
